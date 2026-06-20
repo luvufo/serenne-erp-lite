@@ -1,143 +1,25 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Serenne ERP Lite</title>
-
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f8f5ff;
-  margin: 0;
-  padding: 30px;
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  background: #fff;
-  padding: 28px;
-  border-radius: 22px;
-  box-shadow: 0 0 24px rgba(0,0,0,0.08);
-}
-
-h1, h2 {
-  text-align: center;
-  color: #7d5fff;
-}
-
-.dashboard {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: 20px 0;
-}
-
-.card {
-  background: #f3f0ff;
-  padding: 18px;
-  border-radius: 16px;
-  text-align: center;
-}
-
-.card strong {
-  font-size: 24px;
-  color: #7d5fff;
-}
-
-.form {
-  background: #fafafa;
-  padding: 20px;
-  border-radius: 16px;
-  margin-top: 20px;
-}
-
-label {
-  font-weight: bold;
-}
-
-input, select {
-  width: 100%;
-  padding: 12px;
-  margin: 7px 0 14px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  box-sizing: border-box;
-}
-
-button {
-  width: 100%;
-  padding: 13px;
-  border: none;
-  border-radius: 10px;
-  background: #a78bfa;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
-  margin-bottom: 8px;
-}
-
-button:hover {
-  opacity: 0.9;
-}
-
-.small-button {
-  background: #ddd;
-  color: #333;
-}
-
-.danger-button {
-  background: #ff8a8a;
-}
-
-.product {
-  background: white;
-  border: 1px solid #eee;
-  padding: 16px;
-  border-radius: 14px;
-  margin-top: 14px;
-}
-
-.product strong {
-  color: #7d5fff;
-}
-
-.badge {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 999px;
-  background: #f3f0ff;
-  color: #7d5fff;
-  font-size: 12px;
-}
-
-.warning {
-  background: #ffe6e6;
-  color: #d94848;
-}
-
-.barcode-box {
-  text-align: center;
-  background: #fff;
-  padding: 10px;
-  border-radius: 12px;
-  margin: 10px 0;
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
-@media (max-width: 800px) {
-  .dashboard, .row {
-    grid-template-columns: 1fr;
-  }
-}
+body{font-family:Arial,sans-serif;background:#f8f5ff;padding:30px}
+.container{max-width:1100px;margin:auto;background:white;padding:28px;border-radius:22px}
+h1,h2{color:#7d5fff;text-align:center}
+input,select,button{width:100%;padding:12px;margin:6px 0 12px;border-radius:10px;box-sizing:border-box}
+input,select{border:1px solid #ddd}
+button{border:none;background:#a78bfa;color:white;font-size:15px;cursor:pointer}
+.card,.box{background:#f3f0ff;padding:18px;border-radius:16px;margin:14px 0}
+.product{background:white;border:1px solid #eee;padding:16px;border-radius:14px;margin-top:14px}
+.badge{padding:5px 9px;border-radius:999px;background:#eee}
+.warning{background:#ffe6e6;color:#d94848}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.danger{background:#ff8a8a}
+.gray{background:#ddd;color:#333}
+@media(max-width:800px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -145,283 +27,268 @@ button:hover {
 <div class="container">
 
 <h1>💜 Serenne ERP Lite</h1>
-<p style="text-align:center;">세렌느 쇼핑몰 상품 · 재고 · 바코드 관리 시스템</p>
 
-<div class="dashboard">
-  <div class="card">총 상품<br><strong id="totalProducts">0</strong></div>
-  <div class="card">총 재고<br><strong id="totalStock">0</strong></div>
-  <div class="card">품절임박<br><strong id="lowStock">0</strong></div>
-  <div class="card">예상 매출<br><strong id="totalSales">0</strong></div>
+<div class="box">
+<h2>바코드 스캔 판매</h2>
+<input id="scanInput" placeholder="바코드 리더기로 스캔하거나 상품코드 입력 후 Enter">
+<button onclick="scanSale()">스캔 판매 처리</button>
+<div id="scanResult">스캔 결과가 여기에 표시됩니다.</div>
 </div>
 
-<div class="form">
-  <h2>상품 등록</h2>
+<div class="box">
+<h2>상품 등록</h2>
 
-  <label>상품명</label>
-  <input id="name" placeholder="예: 로제 자가드 스커트">
-
-  <div class="row">
-    <div>
-      <label>색상</label>
-      <input id="color" placeholder="예: Ivory">
-    </div>
-    <div>
-      <label>사이즈</label>
-      <input id="size" placeholder="예: Free">
-    </div>
-  </div>
-
-  <label>브랜드 코드</label>
-  <input id="brand" value="SRN">
-
-  <label>카테고리</label>
-  <select id="category"></select>
-
-  <label>새 카테고리 추가</label>
-  <input id="newCategory" placeholder="예: KNIT, SKIRT, BAG">
-  <button onclick="addCategory()">카테고리 추가</button>
-
-  <div class="row">
-    <div>
-      <label>사입가</label>
-      <input id="cost" type="number" placeholder="예: 25000">
-    </div>
-    <div>
-      <label>판매가</label>
-      <input id="price" type="number" placeholder="예: 49000">
-    </div>
-  </div>
-
-  <div class="row">
-    <div>
-      <label>재고수량</label>
-      <input id="stock" type="number" placeholder="예: 20">
-    </div>
-    <div>
-      <label>품절임박 기준</label>
-      <input id="lowLimit" type="number" value="5">
-    </div>
-  </div>
-
-  <button onclick="addProduct()">상품 등록하기</button>
+<input id="name" placeholder="상품명">
+<div class="row">
+<input id="color" placeholder="색상">
+<input id="size" placeholder="사이즈">
 </div>
 
-<div class="form">
-  <h2>상품 조회</h2>
-  <input id="search" placeholder="상품명, 상품코드, 카테고리, 색상, 사이즈 검색" oninput="renderProducts()">
-  <div id="productList">아직 등록된 상품이 없습니다.</div>
+<input id="brand" value="SRN" placeholder="브랜드 코드">
+
+<select id="category"></select>
+<input id="newCategory" placeholder="새 카테고리 예: SKIRT">
+<button onclick="addCategory()">카테고리 추가</button>
+
+<div class="row">
+<input id="cost" type="number" placeholder="사입가">
+<input id="price" type="number" placeholder="판매가">
+</div>
+
+<div class="row">
+<input id="stock" type="number" placeholder="재고수량">
+<input id="lowLimit" type="number" value="5" placeholder="품절임박 기준">
+</div>
+
+<button onclick="addProduct()">상품 등록</button>
+</div>
+
+<div class="box">
+<h2>상품 조회</h2>
+<input id="search" placeholder="상품명 / 상품코드 / 카테고리 검색" oninput="renderProducts()">
+<div id="productList"></div>
+</div>
+
+<div class="box">
+<h2>판매 기록</h2>
+<div id="salesList">아직 판매 기록이 없습니다.</div>
 </div>
 
 </div>
 
 <script>
-let categories = JSON.parse(localStorage.getItem("erpCategories")) || ["TOP", "BTM", "OPS", "OUT", "ACC", "SKIRT"];
+let categories = JSON.parse(localStorage.getItem("erpCategories")) || ["TOP","BTM","OPS","OUT","ACC","SKIRT"];
 let counters = JSON.parse(localStorage.getItem("erpCounters")) || {};
 let products = JSON.parse(localStorage.getItem("erpProducts")) || [];
+let sales = JSON.parse(localStorage.getItem("erpSales")) || [];
 
-function saveData() {
+function saveData(){
   localStorage.setItem("erpCategories", JSON.stringify(categories));
   localStorage.setItem("erpCounters", JSON.stringify(counters));
   localStorage.setItem("erpProducts", JSON.stringify(products));
+  localStorage.setItem("erpSales", JSON.stringify(sales));
 }
 
-function renderCategories() {
-  const select = document.getElementById("category");
-  select.innerHTML = "";
-  categories.forEach(cat => {
-    const option = document.createElement("option");
-    option.value = cat;
-    option.textContent = cat;
+function renderCategories(){
+  const select=document.getElementById("category");
+  select.innerHTML="";
+  categories.forEach(cat=>{
+    const option=document.createElement("option");
+    option.value=cat;
+    option.textContent=cat;
     select.appendChild(option);
   });
 }
 
-function addCategory() {
-  const input = document.getElementById("newCategory");
-  const value = input.value.trim().toUpperCase();
-
-  if (!value) {
-    alert("카테고리를 입력해 주세요.");
-    return;
-  }
-
-  if (categories.includes(value)) {
-    alert("이미 있는 카테고리입니다.");
-    return;
-  }
-
+function addCategory(){
+  const value=document.getElementById("newCategory").value.trim().toUpperCase();
+  if(!value) return alert("카테고리를 입력해 주세요.");
+  if(categories.includes(value)) return alert("이미 있는 카테고리입니다.");
   categories.push(value);
-  counters[value] = 1;
-  input.value = "";
+  counters[value]=1;
+  document.getElementById("newCategory").value="";
   saveData();
   renderCategories();
 }
 
-function addProduct() {
-  const name = document.getElementById("name").value.trim();
-  const color = document.getElementById("color").value.trim();
-  const size = document.getElementById("size").value.trim();
-  const brand = document.getElementById("brand").value.trim().toUpperCase();
-  const category = document.getElementById("category").value;
-  const cost = Number(document.getElementById("cost").value);
-  const price = Number(document.getElementById("price").value);
-  const stock = Number(document.getElementById("stock").value);
-  const lowLimit = Number(document.getElementById("lowLimit").value) || 5;
+function addProduct(){
+  const name=document.getElementById("name").value.trim();
+  const color=document.getElementById("color").value.trim();
+  const size=document.getElementById("size").value.trim();
+  const brand=document.getElementById("brand").value.trim().toUpperCase();
+  const category=document.getElementById("category").value;
+  const cost=Number(document.getElementById("cost").value);
+  const price=Number(document.getElementById("price").value);
+  const stock=Number(document.getElementById("stock").value);
+  const lowLimit=Number(document.getElementById("lowLimit").value)||5;
 
-  if (!name || !brand || !category) {
-    alert("상품명, 브랜드 코드, 카테고리는 필수입니다.");
-    return;
-  }
+  if(!name || !brand) return alert("상품명과 브랜드 코드는 필수입니다.");
 
-  if (!counters[category]) counters[category] = 1;
+  if(!counters[category]) counters[category]=1;
 
-  const number = String(counters[category]).padStart(4, "0");
-  const code = `${brand}-${category}-${number}`;
+  const number=String(counters[category]).padStart(4,"0");
+  const code=`${brand}-${category}-${number}`;
 
-  const profit = price - cost;
-  const marginRate = price > 0 ? ((profit / price) * 100).toFixed(1) : 0;
+  const profit=price-cost;
+  const marginRate=price>0 ? ((profit/price)*100).toFixed(1) : 0;
 
-  const product = {
-    id: Date.now(),
-    name,
-    color,
-    size,
-    brand,
-    category,
-    code,
-    cost,
-    price,
-    stock,
-    lowLimit,
-    profit,
-    marginRate,
-    createdAt: new Date().toLocaleString()
-  };
+  products.unshift({
+    id:Date.now(),
+    name,color,size,brand,category,code,cost,price,stock,lowLimit,profit,marginRate,
+    createdAt:new Date().toLocaleString()
+  });
 
-  products.unshift(product);
   counters[category]++;
   saveData();
-
-  document.getElementById("name").value = "";
-  document.getElementById("color").value = "";
-  document.getElementById("size").value = "";
-  document.getElementById("cost").value = "";
-  document.getElementById("price").value = "";
-  document.getElementById("stock").value = "";
-
+  clearForm();
   renderProducts();
 }
 
-function renderDashboard() {
-  const totalProducts = products.length;
-  const totalStock = products.reduce((sum, p) => sum + Number(p.stock || 0), 0);
-  const lowStock = products.filter(p => Number(p.stock) <= Number(p.lowLimit)).length;
-  const totalSales = products.reduce((sum, p) => sum + (Number(p.price || 0) * Number(p.stock || 0)), 0);
-
-  document.getElementById("totalProducts").textContent = totalProducts;
-  document.getElementById("totalStock").textContent = totalStock;
-  document.getElementById("lowStock").textContent = lowStock;
-  document.getElementById("totalSales").textContent = totalSales.toLocaleString() + "원";
+function clearForm(){
+  ["name","color","size","cost","price","stock"].forEach(id=>document.getElementById(id).value="");
 }
 
-function renderProducts() {
-  const list = document.getElementById("productList");
-  const keyword = document.getElementById("search").value.trim().toLowerCase();
+function scanSale(){
+  const input=document.getElementById("scanInput");
+  const code=input.value.trim().toUpperCase();
+  const result=document.getElementById("scanResult");
 
-  const filtered = products.filter(p =>
-    p.name.toLowerCase().includes(keyword) ||
-    p.code.toLowerCase().includes(keyword) ||
-    p.category.toLowerCase().includes(keyword) ||
-    (p.color || "").toLowerCase().includes(keyword) ||
-    (p.size || "").toLowerCase().includes(keyword)
-  );
+  if(!code) return alert("상품코드를 입력하거나 스캔해 주세요.");
 
-  if (filtered.length === 0) {
-    list.innerHTML = "조회된 상품이 없습니다.";
-    renderDashboard();
+  const product=products.find(p=>p.code.toUpperCase()===code);
+
+  if(!product){
+    result.innerHTML=`❌ 등록되지 않은 상품코드입니다: ${code}`;
+    input.value="";
     return;
   }
 
-  list.innerHTML = filtered.map((p, index) => `
-    <div class="product">
-      <span class="badge ${p.stock <= p.lowLimit ? 'warning' : ''}">
-        ${p.stock <= p.lowLimit ? '품절임박' : '재고정상'}
-      </span>
-
-      <h3>${p.name}</h3>
-      <p><strong>상품코드:</strong> ${p.code}</p>
-      <p><strong>색상/사이즈:</strong> ${p.color || "-"} / ${p.size || "-"}</p>
-      <p><strong>카테고리:</strong> ${p.category}</p>
-      <p><strong>사입가:</strong> ${Number(p.cost).toLocaleString()}원</p>
-      <p><strong>판매가:</strong> ${Number(p.price).toLocaleString()}원</p>
-      <p><strong>예상 순이익:</strong> ${Number(p.profit).toLocaleString()}원</p>
-      <p><strong>마진율:</strong> ${p.marginRate}%</p>
-      <p><strong>재고:</strong> ${p.stock}개</p>
-
-      <div class="barcode-box">
-        <svg id="barcode-${p.id}"></svg>
-      </div>
-
-      <button onclick="sellProduct(${p.id})">판매 1개 차감</button>
-      <button onclick="addStock(${p.id})">재고 1개 추가</button>
-      <button onclick="copyCode('${p.code}')">상품코드 복사</button>
-      <button class="danger-button" onclick="deleteProduct(${p.id})">삭제</button>
-    </div>
-  `).join("");
-
-  filtered.forEach(p => {
-    JsBarcode("#barcode-" + p.id, p.code, {
-      format: "CODE128",
-      lineColor: "#333",
-      width: 2,
-      height: 65,
-      displayValue: true,
-      fontSize: 14,
-      margin: 8
-    });
-  });
-
-  renderDashboard();
-}
-
-function sellProduct(id) {
-  const product = products.find(p => p.id === id);
-  if (!product) return;
-
-  if (product.stock <= 0) {
-    alert("재고가 없습니다.");
+  if(product.stock<=0){
+    result.innerHTML=`⚠️ ${product.name} 재고가 없습니다.`;
+    input.value="";
     return;
   }
 
   product.stock--;
+
+  sales.unshift({
+    id:Date.now(),
+    code:product.code,
+    name:product.name,
+    color:product.color,
+    size:product.size,
+    price:product.price,
+    profit:product.profit,
+    soldAt:new Date().toLocaleString()
+  });
+
   saveData();
+
+  result.innerHTML=`
+    ✅ 판매 처리 완료<br>
+    ${product.name}<br>
+    상품코드: ${product.code}<br>
+    남은 재고: ${product.stock}개
+  `;
+
+  input.value="";
   renderProducts();
+  renderSales();
 }
 
-function addStock(id) {
-  const product = products.find(p => p.id === id);
-  if (!product) return;
+document.getElementById("scanInput").addEventListener("keydown", function(e){
+  if(e.key==="Enter"){
+    scanSale();
+  }
+});
 
+function renderProducts(){
+  const list=document.getElementById("productList");
+  const keyword=document.getElementById("search").value.trim().toLowerCase();
+
+  const filtered=products.filter(p=>
+    p.name.toLowerCase().includes(keyword) ||
+    p.code.toLowerCase().includes(keyword) ||
+    p.category.toLowerCase().includes(keyword)
+  );
+
+  if(filtered.length===0){
+    list.innerHTML="등록된 상품이 없습니다.";
+    return;
+  }
+
+  list.innerHTML=filtered.map(p=>`
+    <div class="product">
+      <span class="badge ${p.stock<=p.lowLimit?'warning':''}">
+        ${p.stock<=p.lowLimit?'품절임박':'재고정상'}
+      </span>
+      <h3>${p.name}</h3>
+      <p><b>상품코드:</b> ${p.code}</p>
+      <p><b>색상/사이즈:</b> ${p.color||"-"} / ${p.size||"-"}</p>
+      <p><b>재고:</b> ${p.stock}개</p>
+      <p><b>판매가:</b> ${Number(p.price).toLocaleString()}원</p>
+      <p><b>마진율:</b> ${p.marginRate}%</p>
+      <svg id="barcode-${p.id}"></svg>
+      <button onclick="manualSell(${p.id})">판매 1개 차감</button>
+      <button onclick="addStock(${p.id})">재고 1개 추가</button>
+      <button class="danger" onclick="deleteProduct(${p.id})">삭제</button>
+    </div>
+  `).join("");
+
+  filtered.forEach(p=>{
+    JsBarcode("#barcode-"+p.id, p.code, {
+      format:"CODE128",
+      width:2,
+      height:60,
+      displayValue:true
+    });
+  });
+}
+
+function manualSell(id){
+  const product=products.find(p=>p.id===id);
+  if(!product) return;
+  document.getElementById("scanInput").value=product.code;
+  scanSale();
+}
+
+function addStock(id){
+  const product=products.find(p=>p.id===id);
+  if(!product) return;
   product.stock++;
   saveData();
   renderProducts();
 }
 
-function deleteProduct(id) {
-  if (!confirm("이 상품을 삭제할까요?")) return;
-
-  products = products.filter(p => p.id !== id);
+function deleteProduct(id){
+  if(!confirm("이 상품을 삭제할까요?")) return;
+  products=products.filter(p=>p.id!==id);
   saveData();
   renderProducts();
 }
 
-function copyCode(code) {
-  navigator.clipboard.writeText(code);
-  alert("복사 완료: " + code);
+function renderSales(){
+  const list=document.getElementById("salesList");
+
+  if(sales.length===0){
+    list.innerHTML="아직 판매 기록이 없습니다.";
+    return;
+  }
+
+  list.innerHTML=sales.map(s=>`
+    <div class="product">
+      <p><b>${s.name}</b></p>
+      <p>상품코드: ${s.code}</p>
+      <p>색상/사이즈: ${s.color||"-"} / ${s.size||"-"}</p>
+      <p>판매가: ${Number(s.price).toLocaleString()}원</p>
+      <p>판매시간: ${s.soldAt}</p>
+    </div>
+  `).join("");
 }
 
 renderCategories();
 renderProducts();
+renderSales();
 </script>
 
 </body>
